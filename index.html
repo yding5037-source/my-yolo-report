@@ -1,0 +1,2221 @@
+
+    <!DOCTYPE html>
+    <html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8">
+        <title>检测图</title>
+        <style>
+            body { font-family: 'Segoe UI', Tahoma; background: #f0f2f5; padding: 20px; }
+            .header { background: #003366; color: white; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+            .metric-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; }
+            table { width: 100%; border-collapse: collapse; }
+            th, td { padding: 12px; border: 1px solid #eee; text-align: center; }
+            th { background: #0056b3; color: white; }
+            .row-container { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; padding: 10px; background: white; border-radius: 5px; }
+            .col { text-align: center; }
+            img { width: 100%; border-radius: 4px; border: 1px solid #ddd; cursor: zoom-in; }
+            span { display: block; margin-top: 5px; font-weight: bold; color: #444; }
+            .file-name { font-size: 12px; color: #888; margin-top: 5px; padding-left: 10px; }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>隧道缺陷检测深度验证报告</h1>
+            <p>权重路径: D:\bisaimoxing\yolo\ultralytics-main YOLO26\runs\segment\biaoguan_train\biaoguan_exp18\weights\best.pt</p>
+        </div>
+
+        <div class="metric-card">
+            <h2>1. 全类别精度分析</h2>
+            <table>
+                <tr><th>ID</th><th>缺陷类别</th><th>准确率 (Precision)</th><th>平均 IoU (mAP50-95)</th></tr>
+                <tr><td>0</td><td>crack</td><td>0.4457</td><td>0.0812</td></tr><tr><td>1</td><td>lining falling off</td><td>0.7484</td><td>0.3843</td></tr><tr><td>2</td><td>leakageG</td><td>0.7971</td><td>0.5366</td></tr><tr><td>3</td><td>leakageB</td><td>0.7521</td><td>0.5073</td></tr><tr><td>4</td><td>leakageW</td><td>0.6770</td><td>0.1794</td></tr><tr><td>5</td><td>segment damage</td><td>0.6819</td><td>0.6775</td></tr>
+            </table>
+        </div>
+
+        <div class="metric-card">
+            <h2>2. 图像级对比分析 (原图 vs 真值 vs 预测)</h2>
+            <table style="width:100%">
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C100.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C100.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C100.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C100.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C103.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C103.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C103.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C103.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C120.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C120.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C120.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C120.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C121.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C121.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C121.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C121.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C14.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C14.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C14.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C14.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C141.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C141.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C141.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C141.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C142.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C142.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C142.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C142.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C143.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C143.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C143.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C143.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C145.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C145.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C145.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C145.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C151.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C151.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C151.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C151.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C155.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C155.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C155.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C155.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C156.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C156.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C156.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C156.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C16.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C16.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C16.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C16.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C161.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C161.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C161.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C161.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C173.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C173.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C173.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C173.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C22.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C22.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C22.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C22.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C48.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C48.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C48.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C48.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C59.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C59.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C59.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C59.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C60.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C60.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C60.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C60.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C66.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C66.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C66.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C66.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C69.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C69.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C69.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C69.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C71.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C71.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C71.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C71.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C73.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C73.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C73.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C73.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C76.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C76.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C76.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C76.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C79.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C79.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C79.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C79.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C84.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C84.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C84.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C84.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/C88.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/C88.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/C88.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: C88.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/EF10.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/EF10.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/EF10.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: EF10.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/EF16.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/EF16.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/EF16.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: EF16.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/EF21.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/EF21.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/EF21.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: EF21.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/EF25.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/EF25.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/EF25.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: EF25.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/EF29.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/EF29.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/EF29.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: EF29.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/EF31.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/EF31.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/EF31.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: EF31.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/EF49.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/EF49.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/EF49.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: EF49.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/EL16.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/EL16.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/EL16.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: EL16.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/EL26.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/EL26.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/EL26.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: EL26.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/EL29.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/EL29.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/EL29.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: EL29.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/EL32.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/EL32.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/EL32.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: EL32.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/EL33.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/EL33.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/EL33.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: EL33.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/EL35.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/EL35.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/EL35.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: EL35.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/EL37.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/EL37.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/EL37.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: EL37.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/EL4.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/EL4.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/EL4.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: EL4.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/EL42.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/EL42.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/EL42.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: EL42.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/EL45.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/EL45.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/EL45.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: EL45.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/EL5.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/EL5.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/EL5.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: EL5.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/EL7.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/EL7.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/EL7.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: EL7.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/ES11.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/ES11.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/ES11.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: ES11.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/ES13.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/ES13.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/ES13.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: ES13.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/ES26.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/ES26.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/ES26.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: ES26.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/ES39.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/ES39.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/ES39.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: ES39.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/ES45.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/ES45.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/ES45.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: ES45.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/F10.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/F10.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/F10.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: F10.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/F22.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/F22.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/F22.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: F22.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/F34.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/F34.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/F34.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: F34.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/F38.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/F38.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/F38.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: F38.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/F58.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/F58.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/F58.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: F58.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/F6.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/F6.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/F6.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: F6.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL1.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL1.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL1.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL1.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL102.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL102.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL102.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL102.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL112.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL112.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL112.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL112.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL119.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL119.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL119.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL119.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL129.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL129.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL129.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL129.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL149.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL149.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL149.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL149.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL166.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL166.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL166.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL166.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL178.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL178.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL178.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL178.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL181.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL181.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL181.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL181.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL186.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL186.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL186.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL186.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL212.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL212.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL212.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL212.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL217.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL217.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL217.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL217.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL219.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL219.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL219.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL219.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL226.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL226.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL226.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL226.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL227.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL227.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL227.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL227.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL268.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL268.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL268.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL268.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL278.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL278.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL278.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL278.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL286.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL286.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL286.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL286.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL289.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL289.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL289.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL289.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL295.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL295.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL295.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL295.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL298.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL298.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL298.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL298.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL305.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL305.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL305.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL305.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL306.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL306.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL306.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL306.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL312.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL312.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL312.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL312.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL314.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL314.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL314.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL314.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL318.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL318.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL318.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL318.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL347.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL347.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL347.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL347.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL348.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL348.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL348.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL348.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL352.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL352.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL352.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL352.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL360.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL360.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL360.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL360.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL408.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL408.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL408.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL408.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL426.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL426.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL426.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL426.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL430.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL430.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL430.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL430.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL44.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL44.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL44.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL44.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL447.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL447.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL447.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL447.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL450.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL450.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL450.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL450.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL452.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL452.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL452.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL452.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL453.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL453.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL453.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL453.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL457.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL457.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL457.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL457.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL470.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL470.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL470.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL470.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL477.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL477.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL477.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL477.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL482.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL482.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL482.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL482.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL496.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL496.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL496.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL496.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL502.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL502.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL502.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL502.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL503.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL503.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL503.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL503.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL510.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL510.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL510.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL510.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL522.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL522.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL522.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL522.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL541.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL541.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL541.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL541.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL555.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL555.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL555.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL555.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL569.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL569.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL569.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL569.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL57.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL57.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL57.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL57.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL580.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL580.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL580.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL580.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL588.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL588.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL588.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL588.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL59.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL59.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL59.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL59.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL593.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL593.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL593.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL593.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL598.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL598.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL598.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL598.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL638.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL638.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL638.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL638.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL656.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL656.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL656.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL656.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL659.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL659.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL659.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL659.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL668.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL668.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL668.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL668.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL683.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL683.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL683.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL683.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL695.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL695.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL695.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL695.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL702.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL702.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL702.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL702.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL706.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL706.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL706.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL706.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL707.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL707.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL707.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL707.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL709.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL709.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL709.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL709.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL717.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL717.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL717.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL717.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL72.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL72.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL72.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL72.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL720.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL720.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL720.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL720.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL731.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL731.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL731.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL731.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL736.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL736.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL736.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL736.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL737.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL737.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL737.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL737.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL743.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL743.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL743.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL743.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL757.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL757.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL757.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL757.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL778.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL778.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL778.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL778.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL779.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL779.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL779.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL779.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL782.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL782.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL782.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL782.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL789.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL789.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL789.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL789.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL798.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL798.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL798.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL798.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL8.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL8.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL8.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL8.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL803.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL803.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL803.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL803.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL814.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL814.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL814.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL814.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL815.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL815.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL815.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL815.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL824.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL824.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL824.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL824.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL833.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL833.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL833.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL833.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL861.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL861.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL861.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL861.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL889.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL889.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL889.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL889.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL89.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL89.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL89.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL89.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL891.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL891.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL891.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL891.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL90.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL90.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL90.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL90.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/KL902.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/KL902.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/KL902.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: KL902.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L1.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L1.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L1.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L1.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L108.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L108.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L108.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L108.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L111.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L111.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L111.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L111.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L112.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L112.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L112.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L112.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L120.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L120.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L120.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L120.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L128.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L128.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L128.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L128.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L130.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L130.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L130.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L130.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L145.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L145.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L145.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L145.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L148.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L148.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L148.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L148.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L154.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L154.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L154.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L154.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L160.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L160.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L160.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L160.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L161.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L161.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L161.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L161.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L166.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L166.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L166.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L166.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L168.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L168.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L168.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L168.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L169.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L169.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L169.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L169.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L173.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L173.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L173.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L173.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L175.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L175.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L175.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L175.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L181.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L181.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L181.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L181.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L185.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L185.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L185.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L185.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L20.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L20.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L20.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L20.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L202.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L202.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L202.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L202.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L204.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L204.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L204.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L204.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L205.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L205.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L205.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L205.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L208.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L208.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L208.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L208.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L216.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L216.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L216.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L216.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L227.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L227.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L227.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L227.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L232.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L232.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L232.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L232.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L237.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L237.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L237.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L237.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L24.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L24.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L24.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L24.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L240.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L240.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L240.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L240.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L248.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L248.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L248.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L248.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L250.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L250.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L250.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L250.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L256.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L256.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L256.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L256.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L263.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L263.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L263.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L263.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L271.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L271.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L271.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L271.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L272.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L272.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L272.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L272.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L283.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L283.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L283.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L283.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L288.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L288.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L288.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L288.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L301.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L301.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L301.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L301.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L31.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L31.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L31.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L31.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L332.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L332.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L332.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L332.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L337.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L337.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L337.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L337.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L349.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L349.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L349.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L349.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L354.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L354.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L354.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L354.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L362.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L362.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L362.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L362.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L369.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L369.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L369.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L369.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L372.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L372.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L372.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L372.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L375.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L375.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L375.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L375.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L378.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L378.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L378.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L378.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L388.png"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L388.png"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L388.png"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L388.png</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L41.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L41.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L41.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L41.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L44.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L44.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L44.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L44.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L45.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L45.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L45.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L45.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L52.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L52.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L52.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L52.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L53.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L53.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L53.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L53.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L72.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L72.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L72.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L72.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L87.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L87.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L87.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L87.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L9.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L9.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L9.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L9.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L90.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L90.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L90.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L90.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/L98.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/L98.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/L98.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: L98.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/S11.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/S11.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/S11.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: S11.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/S19.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/S19.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/S19.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: S19.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/S39.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/S39.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/S39.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: S39.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/S4.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/S4.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/S4.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: S4.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/S41.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/S41.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/S41.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: S41.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/S43.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/S43.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/S43.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: S43.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/S50.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/S50.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/S50.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: S50.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/S53.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/S53.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/S53.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: S53.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/S54.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/S54.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/S54.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: S54.jpg</div>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <div class="row-container">
+                    <div class="col"><img src="raw/S6.jpg"><br><span>原始图像</span></div>
+                    <div class="col"><img src="gt/S6.jpg"><br><span>真值标签 (GT)</span></div>
+                    <div class="col"><img src="pred/S6.jpg"><br><span>模型预测</span></div>
+                </div>
+                <div class="file-name">测试文件: S6.jpg</div>
+            </td>
+        </tr></table>
+        </div>
+    </body>
+    </html>
+    
